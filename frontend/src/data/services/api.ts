@@ -5,6 +5,8 @@ export const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost
 export const USE_MOCK: boolean = import.meta.env.VITE_USE_MOCK === 'true';
 
 const CHAVE_TOKEN = 'sismowatch.token';
+/** Disparado quando a API recusa o token (expirado ou conta excluida). */
+export const EVENTO_SESSAO_EXPIRADA = 'mesotecto:sessao-expirada';
 
 export const tokenStorage = {
   obter: () => sessionStorage.getItem(CHAVE_TOKEN),
@@ -52,6 +54,12 @@ export async function request<T>(
   }
 
   if (!resp.ok) {
+    // Token expirado ou conta removida: encerra a sessao local e avisa o AuthProvider
+    if (resp.status === 401 && token && !USE_MOCK) {
+      tokenStorage.limpar();
+      window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));
+      throw new ApiError('Sua sessão expirou. Entre novamente.', 401);
+    }
     let mensagem = `Erro ${resp.status}`;
     try {
       const corpo = await resp.json();

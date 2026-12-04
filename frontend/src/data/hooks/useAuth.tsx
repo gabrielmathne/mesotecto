@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { RespostaAuth, Usuario } from '../@types';
-import { tokenStorage } from '../services/api';
+import { EVENTO_SESSAO_EXPIRADA, tokenStorage } from '../services/api';
 import * as conta from '../services/conta.service';
 
 const CHAVE_USUARIO = 'sismowatch.usuario';
@@ -20,6 +20,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const salvo = sessionStorage.getItem(CHAVE_USUARIO);
     return salvo && tokenStorage.obter() ? (JSON.parse(salvo) as Usuario) : null;
   });
+
+  // A API recusou o token (expirou em 1h ou a conta foi excluida): volta para "deslogado"
+  useEffect(() => {
+    const encerrar = () => {
+      sessionStorage.removeItem(CHAVE_USUARIO);
+      setUsuario(null);
+    };
+    window.addEventListener(EVENTO_SESSAO_EXPIRADA, encerrar);
+    return () => window.removeEventListener(EVENTO_SESSAO_EXPIRADA, encerrar);
+  }, []);
 
   const aplicar = useCallback(({ token, usuario }: RespostaAuth) => {
     tokenStorage.salvar(token);
