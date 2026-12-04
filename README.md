@@ -85,10 +85,21 @@ cd backend;  npm test     # Jest
 cd frontend; npm test     # Vitest
 ```
 
+## Skills de IA
+O projeto tem duas skills de desenvolvimento orientado a IA, carregadas automaticamente por assistentes
+compatíveis (como o Claude Code) ao trabalhar neste repositório:
+
+| Skill | Arquivo | Cobre |
+| --- | --- | --- |
+| `mesotecto-frontend` | [`.claude/skills/mesotecto-frontend/SKILL.md`](.claude/skills/mesotecto-frontend/SKILL.md) | Arquitetura em camadas, acessibilidade (WCAG), performance, Mobile First, design de interface, OWASP, segredos, JWT e testes |
+| `mesotecto-backend` | [`.claude/skills/mesotecto-backend/SKILL.md`](.claude/skills/mesotecto-backend/SKILL.md) | NestJS, HTTP/REST, Swagger, Prisma e migrações, padrão `tbl_NNN_nome`, OWASP, proteção de dados, segredos e JWT |
+
+A seção 11 do documento de arquitetura explica cada regra.
+
 ## Próximos passos sugeridos
 - [ ] Testes E2E com Playwright (fluxo: login → criar alerta → ver notificação)
 - [ ] Cache das consultas na API (@nestjs/cache-manager)
-- [ ] GitHub Actions (lint, testes e build)
-- [ ] Deploy: front na Vercel, API + Postgres no Render
+- [x] GitHub Actions (build e testes)
+- [x] Deploy: front na Vercel, API + Postgres no Render
 - [ ] Envio de alertas por e-mail (fase 2 do documento)
-- [ ] Skills de IA para front-end e back-end (pedido da aula)
+- [x] Skills de IA para front-end e back-end (pedido da aula)
