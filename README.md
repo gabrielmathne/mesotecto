@@ -5,6 +5,8 @@
 > A pasta e os identificadores internos (banco `sismowatch`, container `sismowatch-db`) mantêm o nome
 > antigo do projeto para não quebrar o ambiente já configurado. O nome exibido ao usuário é **Mesotecto**.
 
+**No ar:** site em https://mesotecto.vercel.app · API em https://mesotecto-api.onrender.com/api ([Swagger](https://mesotecto-api.onrender.com/api/docs))
+
 Trabalho de Desenvolvimento Web. Este projeto é uma SPA em **React + Vite** com uma API em **NestJS + Prisma + PostgreSQL**.
 Os dados vêm do [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php).
 A arquitetura completa está em `../Documento de Arquitetura - Mesotecto_v1.docx`.
@@ -67,6 +69,15 @@ powershell -ExecutionPolicy Bypass -File ".\sismowatch\iniciar.ps1"
 ```
 O script recarrega o PATH (terminais abertos antes de instalar Node/Docker não enxergam `npm`/`docker`),
 abre o Docker Desktop se precisar, sobe o banco e abre a API e o site em janelas próprias.
+
+## Produção (Render + Vercel)
+- **API + PostgreSQL no Render:** criados pelo [`render.yaml`](render.yaml) (New → Blueprint). Migração e seed rodam no build;
+  ao iniciar, a API importa do USGS o período em que ficou parada (o plano gratuito hiberna após 15 min sem acesso,
+  e o primeiro acesso depois disso leva cerca de 50 s).
+- **Site na Vercel:** projeto com *Root Directory* `frontend` e as variáveis `VITE_API_URL=https://mesotecto-api.onrender.com/api`
+  e `VITE_USE_MOCK=false`. As rotas da SPA são resolvidas pelo [`frontend/vercel.json`](frontend/vercel.json).
+- **Deploy automático:** todo push na branch `main` publica de novo a API e o site; o GitHub Actions roda build e testes.
+- **Limite do plano gratuito:** o PostgreSQL gratuito do Render expira após 30 dias.
 
 ## Testes
 ```powershell
