@@ -1,0 +1,126 @@
+// Modelo de dados do Mesotecto.
+// Padrao da disciplina: tabelas tbl + numero + nome (via @@map).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Perfil {
+  USUARIO
+  ADMIN
+}
+
+enum StatusSincronizacao {
+  SUCESSO
+  ERRO
+}
+
+model Usuario {
+  id           Int          @id @default(autoincrement())
+  nome         String
+  email        String       @unique
+  senhaHash    String       @map("senha_hash")
+  perfil       Perfil       @default(USUARIO)
+  criadoEm     DateTime     @default(now()) @map("criado_em")
+  atualizadoEm DateTime     @updatedAt @map("atualizado_em")
+  alertas      Alerta[]
+  favoritos    Favorito[]
+
+  @@map("tbl_001_usuarios")
+}
+
+model Sismo {
+  id             Int            @id @default(autoincrement())
+  usgsId         String         @unique @map("usgs_id")
+  magnitude      Float
+  tipoMagnitude  String?        @map("tipo_magnitude")
+  local          String
+  latitude       Float
+  longitude      Float
+  profundidadeKm Float          @map("profundidade_km")
+  dataHora       DateTime       @map("data_hora")
+  tsunami        Boolean        @default(false)
+  url            String?
+  criadoEm       DateTime       @default(now()) @map("criado_em")
+  atualizadoEm   DateTime       @updatedAt @map("atualizado_em")
+  favoritos      Favorito[]
+  notificacoes   Notificacao[]
+
+  @@index([dataHora])
+  @@index([magnitude])
+  @@index([latitude, longitude])
+  @@map("tbl_002_sismos")
+}
+
+model Regiao {
+  id        Int      @id @default(autoincrement())
+  nome      String   @unique
+  descricao String?
+  latMin    Float    @map("lat_min")
+  latMax    Float    @map("lat_max")
+  lonMin    Float    @map("lon_min")
+  lonMax    Float    @map("lon_max")
+  alertas   Alerta[]
+
+  @@map("tbl_003_regioes")
+}
+
+model Alerta {
+  id            Int           @id @default(autoincrement())
+  usuarioId     Int           @map("usuario_id")
+  regiaoId      Int?          @map("regiao_id")
+  // Alternativa a regiao: ponto + raio
+  latitude      Float?
+  longitude     Float?
+  raioKm        Float?        @map("raio_km")
+  magnitudeMin  Float         @map("magnitude_min")
+  ativo         Boolean       @default(true)
+  criadoEm      DateTime      @default(now()) @map("criado_em")
+  usuario       Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  regiao        Regiao?       @relation(fields: [regiaoId], references: [id], onDelete: SetNull)
+  notificacoes  Notificacao[]
+
+  @@map("tbl_004_alertas")
+}
+
+model Favorito {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int      @map("usuario_id")
+  sismoId   Int      @map("sismo_id")
+  anotacao  String?
+  criadoEm  DateTime @default(now()) @map("criado_em")
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  sismo     Sismo    @relation(fields: [sismoId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, sismoId])
+  @@map("tbl_005_favoritos")
+}
+
+model Notificacao {
+  id       Int      @id @default(autoincrement())
+  alertaId Int      @map("alerta_id")
+  sismoId  Int      @map("sismo_id")
+  lida     Boolean  @default(false)
+  criadoEm DateTime @default(now()) @map("criado_em")
+  alerta   Alerta   @relation(fields: [alertaId], references: [id], onDelete: Cascade)
+  sismo    Sismo    @relation(fields: [sismoId], references: [id], onDelete: Cascade)
+
+  @@unique([alertaId, sismoId])
+  @@map("tbl_006_notificacoes")
+}
+
+model Sincronizacao {
+  id           Int                 @id @default(autoincrement())
+  inicio       DateTime            @default(now())
+  fim          DateTime?
+  importados   Int                 @default(0)
+  status       StatusSincronizacao
+  mensagemErro String?             @map("mensagem_erro")
+
+  @@map("tbl_007_sincronizacoes")
+}

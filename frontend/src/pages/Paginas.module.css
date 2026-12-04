@@ -1,0 +1,122 @@
+/* ---------- status "atualizado" ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.statusPonto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sucesso);
+}
+
+.dica {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+/* ---------- detalhe do sismo: lista de definicoes ---------- */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--linha-forte);
+}
+.ficha > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.ficha dt { color: var(--tinta-suave); }
+.ficha dd { margin: 0; font-weight: 500; }
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 3rem;
+}
+
+/* ---------- formularios (login, cadastro, alerta) ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 420px;
+}
+.formulario .botao { align-self: flex-start; }
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- listas da conta ---------- */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linha);
+}
+.lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.lista small { color: var(--tinta-suave); font-size: 0.875rem; }
+.listaAcoes { display: flex; gap: 0.25rem; }
+
+.etiqueta {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+.etiquetaPausado { color: var(--tinta-suave); }
+.etiquetaNova { color: var(--marca); }
+
+/* ---------- graficos ---------- */
+.grafico { margin-bottom: 0.5rem; }
+.ranking {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pos;
+  border-top: 1px solid var(--linha);
+}
+.ranking li {
+  counter-increment: pos;
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.ranking li::before { content: counter(pos); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.ranking span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+@media (min-width: 768px) {
+  .ficha { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .campos { grid-template-columns: repeat(4, 1fr); }
+  .colunas { grid-template-columns: 1fr 1fr; }
+}

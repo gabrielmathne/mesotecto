@@ -1,0 +1,147 @@
+.pular {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  z-index: 2000;
+}
+.pular:focus { top: 0.5rem; }
+
+.interno {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ---------- cabecalho: claro, com fio inferior ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 1100; /* acima dos controles do Leaflet */
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha-forte);
+}
+
+.cabecalho .interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  color: var(--tinta);
+  text-decoration: none;
+}
+.marca:hover { color: var(--tinta); text-decoration: none; }
+.marca img { display: block; height: auto; }
+
+.botaoMenu {
+  min-height: 42px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #cfc9bc;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  padding: 0.25rem 0 0.75rem;
+  border-top: 1px solid var(--linha);
+  margin-top: 0.25rem;
+}
+.nav[data-aberto='true'] { display: flex; }
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  border: none;
+  border-bottom: 1px solid var(--linha);
+  background: none;
+  color: var(--tinta);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.link:hover { color: var(--marca); text-decoration: none; }
+.ativo { color: var(--marca); }
+.ativo::before {
+  content: '';
+  width: 3px;
+  height: 1.1em;
+  margin-right: 0.6rem;
+  background: var(--marca);
+}
+
+.separador { display: none; }
+
+.aviso {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  background: var(--atencao-fundo);
+  color: #5c3d00;
+  border-bottom: 1px solid #ecd9ae;
+}
+
+.conteudo {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 1.75rem 1rem 3rem;
+}
+
+/* ---------- rodape ---------- */
+.rodape {
+  border-top: 1px solid var(--linha);
+  padding: 1.5rem 0 2rem;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.rodape p { margin: 0.25rem 0; }
+.rodapeMarca { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta); }
+
+/* ---------- tablet/desktop ---------- */
+@media (min-width: 768px) {
+  .interno { padding: 0 2rem; }
+  .cabecalho .interno { flex-wrap: nowrap; min-height: 68px; }
+  .botaoMenu { display: none; }
+  .nav,
+  .nav[data-aberto='true'] {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.6rem;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    border: none;
+    align-self: stretch;
+  }
+  .link {
+    border-bottom: 3px solid transparent;
+    padding: 0.4rem 0 0;
+    min-height: 0;
+    font-size: 0.95rem;
+  }
+  .ativo { border-bottom-color: var(--marca); }
+  .ativo::before { display: none; }
+  .separador { display: block; width: 1px; background: var(--linha); margin: 1.4rem 0; }
+  .conteudo { padding: 2.5rem 2rem 4rem; }
+}

@@ -1,0 +1,91 @@
+/* Tabela operacional: densa, mas com leitura e comparacao faceis */
+.rolagem {
+  overflow-x: auto;
+  border-top: 1px solid var(--linha-forte);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--linha);
+}
+.tabela th:first-child, .tabela td:first-child { padding-left: 0; }
+.tabela th:last-child, .tabela td:last-child { padding-right: 0; }
+
+.tabela th {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tinta);
+  border-bottom: 1px solid var(--linha-forte);
+  white-space: nowrap;
+}
+
+.tabela tbody tr:hover { background: #ebe6db; }
+
+.num { text-align: right !important; white-space: nowrap; }
+
+.mag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.classe {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.data { white-space: nowrap; color: var(--tinta-suave); }
+
+.tsunami {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #1e40af;
+}
+.tsunami::before { content: '≈ '; }
+
+/* Celular: cada linha vira um bloco, mantendo a ordem de importancia
+   (magnitude -> local -> data -> profundidade), sem rolagem lateral */
+@media (max-width: 599px) {
+  .tabela { min-width: 0; }
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .tabela tr {
+    display: grid;
+    grid-template-columns: 4.6rem 1fr;
+    column-gap: 0.9rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .tabela td { padding: 0 !important; border: none; }
+  .tabela td:first-child { grid-row: 1 / span 3; text-align: left !important; }
+  .tabela td:nth-child(3),
+  .tabela td:nth-child(4) { font-size: 0.875rem; color: var(--tinta-suave); text-align: left !important; }
+  .tabela td:nth-child(4)::before { content: 'Profundidade: '; }
+}

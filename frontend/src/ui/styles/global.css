@@ -1,0 +1,168 @@
+/*
+  Mesotecto — estilo editorial
+  - Titulos em serifada (Newsreader), interface em sem serifa (IBM Plex Sans)
+  - Fundo creme e preto da logo, texto grafite, divisorias finas
+  - Uma cor de marca (o vermelho do epicentro da logo) reservada para acoes, links e selecao
+  - Cores de status sempre acompanhadas de texto ou icone
+  Mobile First: base para celular, @media para telas maiores.
+*/
+:root {
+  --fonte-titulo: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --fonte: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --fonte-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --papel: #f4f1ea;          /* fundo creme (o mesmo da logo) */
+  --superficie: #ffffff;
+  --tinta: #1d1e20;          /* texto grafite, proximo ao preto da logo */
+  --tinta-suave: #575b61;    /* texto secundario (6:1 sobre o creme) */
+  --linha: #dfd9cc;          /* divisorias */
+  --linha-forte: #1d1e20;
+
+  --marca: #b5291b;          /* vermelho do epicentro: acoes, links, selecao (5,3:1 sobre o creme) */
+  --marca-escura: #8f1f14;
+  --marca-clara: #f7e4e0;
+
+  --sucesso: #2f6b3a;
+  --sucesso-fundo: #e8f1e6;
+  --atencao: #8a5a00;
+  --atencao-fundo: #fbf0d9;
+  --erro: #8a1c3c;           /* vinho: diferente do vermelho da marca, sempre com icone "!" e texto */
+  --erro-fundo: #f6e3ea;
+
+  --foco: #1d4ed8;
+  --raio: 6px;
+  --largura: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.55;
+  background: var(--papel);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- hierarquia tipografica ---------- */
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+  font-optical-sizing: auto;
+}
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 0.75rem; }
+
+a { color: var(--marca); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--marca-escura); text-decoration-thickness: 2px; }
+
+/* Numeros alinhados para comparar valores */
+.numero, table { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Foco sempre visivel para teclado (WCAG 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+main:focus { outline: none; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------- botoes ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--marca);
+  border-radius: var(--raio);
+  background: var(--marca);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.botao:hover { background: var(--marca-escura); border-color: var(--marca-escura); color: #fff; text-decoration: none; }
+.botao:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.botao-secundario {
+  background: var(--superficie);
+  color: var(--tinta);
+  border-color: #cfc9bc;
+}
+.botao-secundario:hover { background: var(--papel); border-color: var(--tinta); color: var(--tinta); }
+
+.botao-texto {
+  min-height: 42px;
+  padding: 0.45rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--marca);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- campos de formulario ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.campo input,
+.campo select {
+  min-height: 42px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #cfc9bc;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.campo input:hover, .campo select:hover { border-color: var(--tinta-suave); }
+.campo-ajuda { font-size: 0.85rem; font-weight: 400; color: var(--tinta-suave); }
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Popups do Leaflet com a tipografia do sistema */
+.leaflet-container { font-family: var(--fonte); }
+.leaflet-popup-content { font-size: 0.9rem; line-height: 1.45; }
+.leaflet-popup-content-wrapper { border-radius: var(--raio); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+
+/* Respeita quem pediu menos animacao (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 768px) {
+  h1 { font-size: 2.75rem; }
+  h2 { font-size: 1.6rem; }
+}

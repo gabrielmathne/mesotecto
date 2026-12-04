@@ -1,0 +1,17 @@
+# PostgreSQL para o ambiente de desenvolvimento.
+# Subir:  docker compose up -d      Parar:  docker compose down
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sismowatch-db
+    environment:
+      POSTGRES_USER: sismowatch
+      POSTGRES_PASSWORD: sismowatch
+      POSTGRES_DB: sismowatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - sismowatch-dados:/var/lib/postgresql/data
+
+volumes:
+  sismowatch-dados:

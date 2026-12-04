@@ -1,0 +1,43 @@
+# Blueprint do Render: cria a API (NestJS) e o PostgreSQL de producao do Mesotecto.
+# No painel do Render: New > Blueprint > escolher este repositorio.
+# Valores com "sync: false" sao pedidos no painel durante a criacao (nunca versionados).
+services:
+  - type: web
+    name: mesotecto-api
+    runtime: node
+    plan: free
+    region: virginia            # regiao do Render mais proxima do Brasil
+    rootDir: backend
+    # O plano gratuito nao roda "pre-deploy", por isso migracao e seed ficam no build
+    buildCommand: npm run build:render
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeploy: true            # novo deploy a cada push na branch principal
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mesotecto-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true     # o Render gera um valor aleatorio
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: CORS_ORIGIN        # URL do site na Vercel, ex.: https://mesotecto.vercel.app
+        sync: false
+      - key: USGS_FEED_URL
+        value: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson
+      - key: SYNC_ENABLED
+        value: "true"
+      - key: ADMIN_EMAIL        # administrador criado pelo seed
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false
+
+databases:
+  - name: mesotecto-db
+    plan: free
+    region: virginia
+    databaseName: mesotecto
+    user: mesotecto

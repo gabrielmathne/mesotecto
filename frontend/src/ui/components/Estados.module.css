@@ -1,0 +1,57 @@
+.carregando {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--tinta-suave);
+}
+.barra {
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--marca) 40%, var(--linha) 40%);
+  background-size: 200% 100%;
+  animation: correr 1.2s linear infinite;
+}
+@keyframes correr { to { background-position: -100% 0; } }
+
+.vazio {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+  color: var(--tinta-suave);
+}
+.vazio p { margin: 0.2rem 0 0; }
+.vazioTitulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  color: var(--tinta);
+}
+
+.aviso {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid;
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+.aviso p { margin: 0 0 0.25rem; }
+.aviso p:last-child { margin-bottom: 0; }
+.aviso .botao { margin-top: 0.5rem; }
+
+.icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.erro { background: var(--erro-fundo); border-color: var(--erro); color: #5e140f; }
+.erro .icone { background: var(--erro); }
+.sucesso { background: var(--sucesso-fundo); border-color: var(--sucesso); color: #1d4325; }
+.sucesso .icone { background: var(--sucesso); }

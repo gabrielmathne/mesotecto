@@ -1,0 +1,53 @@
+.mapa {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--superficie);
+}
+
+.leaflet {
+  height: 55vh;
+  min-height: 320px;
+  width: 100%;
+}
+
+.baixa .leaflet {
+  height: 300px;
+  min-height: 0;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  border-top: 1px solid var(--linha);
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legenda span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.legendaTitulo {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+@media (min-width: 768px) {
+  .leaflet { height: 62vh; }
+}

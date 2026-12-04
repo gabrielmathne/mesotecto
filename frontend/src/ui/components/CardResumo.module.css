@@ -1,0 +1,44 @@
+/* Indicadores em faixa: mais espaco que as tabelas (area de resumo) */
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--linha-forte);
+  border-bottom: 1px solid var(--linha);
+}
+
+.indicador {
+  padding: 1rem 0;
+  min-width: 0;
+}
+.indicador + .indicador { border-top: 1px solid var(--linha); }
+
+.rotulo {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--tinta-suave);
+}
+
+.valor {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.apoio {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+@media (min-width: 768px) {
+  .grade { grid-template-columns: repeat(3, 1fr); }
+  .indicador { padding: 1.25rem 1.5rem 1.4rem; }
+  .indicador:first-child { padding-left: 0; }
+  .indicador + .indicador { border-top: none; border-left: 1px solid var(--linha); }
+  .valor { font-size: 3.1rem; }
+}

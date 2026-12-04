@@ -1,0 +1,53 @@
+.cabecalho {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.voltar { margin-bottom: 0.75rem; font-size: 0.95rem; }
+
+.linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cabecalho h1 { margin-bottom: 0.4rem; }
+
+.descricao {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  color: var(--tinta-suave);
+}
+
+.lateral {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.secao {
+  margin-top: 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linha-forte);
+}
+
+.secaoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.secaoTopo h2 { margin: 0; }
+
+@media (min-width: 768px) {
+  .linha {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .lateral { text-align: right; white-space: nowrap; padding-bottom: 0.3rem; }
+}
